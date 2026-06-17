@@ -1,0 +1,438 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Global responsive hardening: prevents child tables/cards from forcing body-level horizontal scroll. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --font-geist-sans: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  /* Balanced dark theme: neutral black base, readable charcoal cards, violet only as an accent */
+  --background: oklch(0.105 0 0);
+  --foreground: oklch(0.975 0 0);
+  --card: oklch(0.175 0 0);
+  --card-foreground: oklch(0.975 0 0);
+  --popover: oklch(0.175 0 0);
+  --popover-foreground: oklch(0.975 0 0);
+  --primary: oklch(0.64 0.23 292);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.235 0 0);
+  --secondary-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.235 0 0);
+  --muted-foreground: oklch(0.82 0 0);
+  --accent: oklch(0.28 0.08 292);
+  --accent-foreground: oklch(0.975 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 16%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.64 0.23 292);
+  --chart-1: oklch(0.72 0.2 292);
+  --chart-2: oklch(0.7 0.18 150);
+  --chart-3: oklch(0.75 0.17 70);
+  --chart-4: oklch(0.72 0.2 25);
+  --chart-5: oklch(0.7 0.16 230);
+  --sidebar: oklch(0.125 0 0);
+  --sidebar-foreground: oklch(0.975 0 0);
+  --sidebar-primary: oklch(0.64 0.23 292);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.22 0.04 292);
+  --sidebar-accent-foreground: oklch(0.975 0 0);
+  --sidebar-border: oklch(1 0 0 / 14%);
+  --sidebar-ring: oklch(0.64 0.23 292);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+}
+
+@layer utilities {
+  .dark .bg-\[\#fbfaff\] {
+    background-color: var(--background) !important;
+  }
+
+  .dark .bg-white,
+  .dark .bg-white\/40,
+  .dark .bg-white\/50,
+  .dark .bg-white\/60,
+  .dark .bg-white\/70,
+  .dark .bg-white\/75,
+  .dark .bg-white\/80,
+  .dark .bg-white\/85,
+  .dark .bg-white\/90,
+  .dark .bg-white\/95 {
+    background-color: color-mix(in oklch, var(--card) 88%, transparent) !important;
+  }
+
+  .dark .bg-violet-50,
+  .dark .bg-violet-100,
+  .dark .bg-purple-50,
+  .dark .bg-purple-100,
+  .dark .bg-pink-50,
+  .dark .bg-pink-100,
+  .dark .bg-indigo-50,
+  .dark .bg-indigo-100 {
+    background-color: color-mix(in oklch, var(--card) 82%, var(--primary) 18%) !important;
+  }
+
+  .dark .border-violet-50,
+  .dark .border-violet-100,
+  .dark .border-violet-100\/50,
+  .dark .border-violet-100\/60,
+  .dark .border-violet-100\/70,
+  .dark .border-violet-100\/80,
+  .dark .border-purple-100,
+  .dark .border-pink-100 {
+    border-color: color-mix(in oklch, var(--border) 75%, var(--primary) 25%) !important;
+  }
+
+  .dark .text-\[\#11135a\],
+  .dark .text-\[\#242060\],
+  .dark .text-\[\#2f306b\],
+  .dark .text-\[\#3e3f7a\],
+  .dark .text-\[\#3f4078\],
+  .dark .text-\[\#4e4f87\],
+  .dark .text-\[\#4e5390\],
+  .dark .text-\[\#4f5086\],
+  .dark .text-\[\#54558d\],
+  .dark .text-\[\#555891\] {
+    color: var(--foreground) !important;
+  }
+
+  .dark .text-\[\#62639a\],
+  .dark .text-\[\#67679e\],
+  .dark .text-\[\#68699a\],
+  .dark .text-\[\#696a9e\],
+  .dark .text-\[\#7778a8\],
+  .dark .text-\[\#7b7cad\] {
+    color: var(--muted-foreground) !important;
+  }
+
+  .dark .shadow-violet-100,
+  .dark .shadow-violet-200,
+  .dark .shadow-violet-300 {
+    --tw-shadow-color: rgba(0, 0, 0, 0.24) !important;
+  }
+
+  .dark input,
+  .dark textarea,
+  .dark select {
+    color: var(--foreground);
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: var(--muted-foreground);
+  }
+}
+
+@layer utilities {
+  .dark .from-white,
+  .dark .from-violet-50,
+  .dark .from-violet-100,
+  .dark .from-emerald-50,
+  .dark .from-orange-50 {
+    --tw-gradient-from: color-mix(in oklch, var(--card) 90%, var(--primary) 10%) var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: transparent var(--tw-gradient-to-position) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+  }
+
+  .dark .via-white,
+  .dark .via-violet-50,
+  .dark .via-violet-50\/50,
+  .dark .via-fuchsia-50,
+  .dark .via-purple-100 {
+    --tw-gradient-via: color-mix(in oklch, var(--card) 78%, var(--primary) 22%) var(--tw-gradient-via-position) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important;
+  }
+
+  .dark .to-violet-50,
+  .dark .to-purple-50,
+  .dark .to-purple-100,
+  .dark .to-pink-50,
+  .dark .to-pink-50\/60,
+  .dark .to-pink-100,
+  .dark .to-fuchsia-50 {
+    --tw-gradient-to: color-mix(in oklch, var(--card) 70%, var(--primary) 30%) var(--tw-gradient-to-position) !important;
+  }
+}
+
+
+/* Dark mode visibility balance patch
+   - Main background remains neutral black, not violet.
+   - Violet is preserved for accents, buttons, badges, and tinted cards.
+   - Gray-on-gray cards and text are forced to readable contrast. */
+@layer utilities {
+  .dark .bg-gray-50,
+  .dark .bg-gray-100,
+  .dark .bg-gray-200,
+  .dark .bg-slate-50,
+  .dark .bg-slate-100,
+  .dark .bg-slate-200,
+  .dark .bg-zinc-50,
+  .dark .bg-zinc-100,
+  .dark .bg-neutral-50,
+  .dark .bg-neutral-100 {
+    background-color: color-mix(in oklch, var(--card) 92%, white 8%) !important;
+    color: var(--card-foreground) !important;
+  }
+
+  .dark .bg-white,
+  .dark .bg-white\/40,
+  .dark .bg-white\/50,
+  .dark .bg-white\/60,
+  .dark .bg-white\/70,
+  .dark .bg-white\/75,
+  .dark .bg-white\/80,
+  .dark .bg-white\/85,
+  .dark .bg-white\/90,
+  .dark .bg-white\/95 {
+    background-color: color-mix(in oklch, var(--card) 96%, white 4%) !important;
+    color: var(--card-foreground) !important;
+  }
+
+  .dark .bg-violet-50,
+  .dark .bg-violet-100,
+  .dark .bg-purple-50,
+  .dark .bg-purple-100,
+  .dark .bg-pink-50,
+  .dark .bg-pink-100,
+  .dark .bg-indigo-50,
+  .dark .bg-indigo-100 {
+    background-color: color-mix(in oklch, var(--card) 76%, var(--primary) 24%) !important;
+    color: var(--card-foreground) !important;
+  }
+
+  .dark .bg-red-50,
+  .dark .bg-red-100,
+  .dark .bg-rose-50,
+  .dark .bg-rose-100,
+  .dark .bg-orange-50,
+  .dark .bg-orange-100,
+  .dark .bg-emerald-50,
+  .dark .bg-emerald-100,
+  .dark .bg-teal-50,
+  .dark .bg-blue-50,
+  .dark .bg-blue-100,
+  .dark .bg-sky-50 {
+    background-color: color-mix(in oklch, var(--card) 88%, white 12%) !important;
+    color: var(--card-foreground) !important;
+  }
+
+  .dark .text-gray-400,
+  .dark .text-gray-500,
+  .dark .text-gray-600,
+  .dark .text-gray-700,
+  .dark .text-slate-400,
+  .dark .text-slate-500,
+  .dark .text-slate-600,
+  .dark .text-slate-700,
+  .dark .text-zinc-400,
+  .dark .text-zinc-500,
+  .dark .text-zinc-600,
+  .dark .text-zinc-700,
+  .dark .text-neutral-400,
+  .dark .text-neutral-500,
+  .dark .text-neutral-600,
+  .dark .text-neutral-700,
+  .dark .text-\[\#62639a\],
+  .dark .text-\[\#67679e\],
+  .dark .text-\[\#68699a\],
+  .dark .text-\[\#696a9e\],
+  .dark .text-\[\#7778a8\],
+  .dark .text-\[\#7b7cad\] {
+    color: var(--muted-foreground) !important;
+  }
+
+  .dark .text-gray-800,
+  .dark .text-gray-900,
+  .dark .text-slate-800,
+  .dark .text-slate-900,
+  .dark .text-zinc-800,
+  .dark .text-zinc-900,
+  .dark .text-neutral-800,
+  .dark .text-neutral-900,
+  .dark .text-\[\#11135a\],
+  .dark .text-\[\#242060\],
+  .dark .text-\[\#2f306b\],
+  .dark .text-\[\#3e3f7a\],
+  .dark .text-\[\#3f4078\],
+  .dark .text-\[\#4e4f87\],
+  .dark .text-\[\#4e5390\],
+  .dark .text-\[\#4f5086\],
+  .dark .text-\[\#54558d\],
+  .dark .text-\[\#555891\] {
+    color: var(--foreground) !important;
+  }
+
+  .dark .text-violet-500,
+  .dark .text-violet-600,
+  .dark .text-violet-700,
+  .dark .text-purple-600,
+  .dark .text-indigo-600 {
+    color: oklch(0.82 0.16 292) !important;
+  }
+
+  .dark .border-gray-100,
+  .dark .border-gray-200,
+  .dark .border-slate-100,
+  .dark .border-slate-200,
+  .dark .border-zinc-100,
+  .dark .border-zinc-200,
+  .dark .border-neutral-100,
+  .dark .border-neutral-200,
+  .dark .border-violet-50,
+  .dark .border-violet-100,
+  .dark .border-violet-100\/50,
+  .dark .border-violet-100\/60,
+  .dark .border-violet-100\/70,
+  .dark .border-violet-100\/80,
+  .dark .border-purple-100,
+  .dark .border-pink-100 {
+    border-color: color-mix(in oklch, var(--border) 72%, var(--primary) 28%) !important;
+  }
+
+  .dark .hover\:bg-gray-50:hover,
+  .dark .hover\:bg-slate-50:hover,
+  .dark .hover\:bg-white:hover {
+    background-color: color-mix(in oklch, var(--card) 82%, var(--primary) 18%) !important;
+  }
+
+  .dark input,
+  .dark textarea,
+  .dark select {
+    background-color: color-mix(in oklch, var(--card) 92%, white 8%);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: var(--muted-foreground);
+  }
+}
+

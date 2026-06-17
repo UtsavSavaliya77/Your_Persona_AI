@@ -1,0 +1,98 @@
+export const mockMoodLogs = [
+    {
+      id: "mood_001",
+      date: "2026-06-09",
+      time: "8:45 PM",
+      mood: "calm",
+      score: 4,
+      label: "Calm",
+      note: "Work was smooth and reminders felt useful.",
+      energyLevel: "medium",
+      stressLevel: "low",
+      triggers: ["good planning", "less context switching"],
+    },
+    {
+      id: "mood_002",
+      date: "2026-06-10",
+      time: "9:10 PM",
+      mood: "stressed",
+      score: 2,
+      label: "Stressed",
+      note: "Too many meetings and design work got delayed.",
+      energyLevel: "low",
+      stressLevel: "high",
+      triggers: ["meeting overload", "late task changes"],
+    },
+    {
+      id: "mood_003",
+      date: "2026-06-11",
+      time: "8:30 PM",
+      mood: "focused",
+      score: 5,
+      label: "Focused",
+      note: "Deep work block helped complete important tasks.",
+      energyLevel: "high",
+      stressLevel: "medium",
+      triggers: ["protected focus block", "clear priorities"],
+    },
+    {
+      id: "mood_004",
+      date: "2026-06-12",
+      time: "8:50 PM",
+      mood: "balanced",
+      score: 4,
+      label: "Balanced",
+      note: "Good balance between work and personal responsibilities.",
+      energyLevel: "medium",
+      stressLevel: "medium",
+      triggers: ["family task completed", "planned breaks"],
+    },
+    {
+      id: "mood_005",
+      date: "2026-06-13",
+      time: "8:30 PM",
+      mood: "pending",
+      score: 0,
+      label: "Not checked in yet",
+      note: "",
+      energyLevel: "unknown",
+      stressLevel: "unknown",
+      triggers: [],
+    },
+  ] as const;
+  
+  export const moodOptions = [
+    {
+      label: "Calm",
+      value: "calm",
+      emoji: "😌",
+      description: "Peaceful and steady",
+    },
+    {
+      label: "Focused",
+      value: "focused",
+      emoji: "🎯",
+      description: "Clear and productive",
+    },
+    {
+      label: "Balanced",
+      value: "balanced",
+      emoji: "🙂",
+      description: "Stable and okay",
+    },
+    {
+      label: "Tired",
+      value: "tired",
+      emoji: "😴",
+      description: "Low energy",
+    },
+    {
+      label: "Stressed",
+      value: "stressed",
+      emoji: "😵‍💫",
+      description: "Mentally overloaded",
+    },
+  ] as const;
+  
+  export type MockMoodLog = (typeof mockMoodLogs)[number];
+  export type MoodOption = (typeof moodOptions)[number];
