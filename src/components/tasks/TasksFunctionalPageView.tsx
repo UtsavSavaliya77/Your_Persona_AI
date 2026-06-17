@@ -821,7 +821,7 @@ export default function TasksFunctionalPageView() {
 
   const [dueFilter, setDueFilter] = useState<DueFilter>("all");
   const [sortKey, setSortKey] = useState<SortKey>("due-asc");
-  const [showFilters, setShowFilters] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [isTaskFormOpen, setIsTaskFormOpen] = useState(false);
   const [taskFormMode, setTaskFormMode] = useState<TaskFormMode>("create");

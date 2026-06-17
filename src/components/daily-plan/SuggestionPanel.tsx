@@ -15,7 +15,7 @@ export function SuggestionPanel() {
   } = useDailyPlanStore();
 
   return (
-    <SoftCard className="relative overflow-hidden bg-gradient-to-br from-violet-50 via-white to-pink-50">
+    <SoftCard className="relative overflow-hidden bg-gradient-to-br from-violet-50 to-pink-50">
       <div className="absolute -right-30 -top-30 h-52 w-52 rounded-full bg-violet-200/40 blur-3xl" />
 
       <div className="relative z-10">

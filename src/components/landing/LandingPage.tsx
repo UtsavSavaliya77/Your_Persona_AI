@@ -271,7 +271,7 @@ export function LandingPage() {
                         return (
                             <div
                                 key={feature.title}
-                                className="rounded-[26px] p-4 transition hover:bg-violet-50/70 sm:p-6"
+                                className="rounded-[26px] p-4 transition hover:bg-violet-50/20 sm:p-6"
                             >
                                 <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-[24px] bg-violet-100 text-violet-600">
                                     <Icon className="h-8 w-8" />

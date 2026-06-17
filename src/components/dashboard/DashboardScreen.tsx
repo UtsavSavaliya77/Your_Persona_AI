@@ -18,7 +18,7 @@ export function DashboardScreen() {
         <DashboardHero />
         <DashboardStats />
 
-        <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+        <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center">
           <TodayPlanCard />
 
           <div className="space-y-5">

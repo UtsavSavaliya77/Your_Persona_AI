@@ -33,10 +33,7 @@ export function ReminderPageHeader({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className="hidden items-center gap-2 rounded-full border border-violet-100 bg-white px-3 py-2 shadow-sm lg:flex dark:border-violet-500/20 dark:bg-white/10">
-          <UserAvatar size="sm" />
-          <span className="text-sm font-bold text-[#11135a] dark:text-violet-50">Utsav</span>
-        </div>
+        
         <div className="relative flex w-full sm:w-auto">
           <Button
             type="button"
