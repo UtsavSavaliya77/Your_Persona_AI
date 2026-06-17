@@ -72,8 +72,8 @@ interface HumanIllustrationProps {
   
     const imageSrc =
       resolvedGender === "male"
-        ? "/illustrations/male.png"
-        : "/illustrations/persona-female.png";
+        ? "/illustrations/male1.png"
+        : "/illustrations/female.png";
   
     const imageAlt =
       resolvedGender === "male"
